@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QA Roadmap — From Zero to Automation</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0B1120;
+    --bg2: #111827;
+    --bg3: #1a2435;
+    --teal: #00D4AA;
+    --teal-dim: #00a886;
+    --teal-glow: rgba(0,212,170,0.15);
+    --amber: #FFB347;
+    --white: #E8F4F1;
+    --muted: #6B7E99;
+    --slate: #2d3f56;
+    --red: #FF6B6B;
+    --purple: #A78BFA;
+    --border: rgba(0,212,170,0.2);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* SIDEBAR */
+  #sidebar {
+    width: 270px;
+    min-height: 100vh;
+    background: var(--bg2);
+    border-right: 1px solid var(--border);
+    position: fixed;
+    top: 0; left: 0;
+    overflow-y: auto;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+  }
+  .sidebar-logo {
+    padding: 24px 20px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sidebar-logo .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--teal);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .sidebar-logo h1 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+  }
+  .sidebar-logo h1 span { color: var(--teal); }
+  .sidebar-nav { padding: 12px 0; flex: 1; }
+  .nav-section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 10px 20px 4px;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 20px;
+    cursor: pointer;
+    border-left: 2px solid transparent;
+    transition: all 0.2s;
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .nav-item:hover, .nav-item.active {
+    color: var(--white);
+    background: var(--teal-glow);
+    border-left-color: var(--teal);
+  }
+  .nav-item .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--muted);
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+  .nav-item:hover .dot, .nav-item.active .dot { background: var(--teal); }
+  .nav-item .badge {
+    margin-left: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    padding: 2px 5px;
+    border-radius: 3px;
+    background: var(--slate);
+    color: var(--muted);
+  }
+  .nav-item.active .badge { background: var(--teal-glow); color: var(--teal); }
+  .sidebar-footer {
+    padding: 14px 20px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .sidebar-footer strong { color: var(--teal); }
+
+  /* MAIN */
+  #main {
+    margin-left: 270px;
+    flex: 1;
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  #hero {
+    background: linear-gradient(135deg, var(--bg) 0%, #0d1a2e 50%, #091420 100%);
+    padding: 64px 56px 56px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  #hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 360px; height: 360px;
+    background: radial-gradient(circle, rgba(0,212,170,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  #hero::after {
+    content: '> qa_roadmap.run()';
+    position: absolute;
+    bottom: 20px; right: 40px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: rgba(0,212,170,0.2);
+  }
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--teal);
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  #hero h2 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--white);
+    max-width: 620px;
+    margin-bottom: 16px;
+  }
+  #hero h2 em { color: var(--teal); font-style: normal; }
+  #hero p {
+    color: #8fa7be;
+    max-width: 520px;
+    font-size: 15px;
+    margin-bottom: 28px;
+    line-height: 1.7;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .hero-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .hero-stat .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--teal);
+  }
+  .hero-stat .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+
+  /* CONTENT */
+  #content { padding: 40px 56px 80px; }
+
+  /* SECTION HEADER */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-header .icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px;
+    background: var(--teal-glow);
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+  }
+  .section-header .level-badge {
+    margin-left: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 3px 9px;
+    border-radius: 4px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .level-beginner { background: rgba(0,212,170,0.1); color: var(--teal); border: 1px solid rgba(0,212,170,0.3); }
+  .level-intermediate { background: rgba(255,179,71,0.1); color: var(--amber); border: 1px solid rgba(255,179,71,0.3); }
+  .level-advanced { background: rgba(167,139,250,0.1); color: var(--purple); border: 1px solid rgba(167,139,250,0.3); }
+
+  /* MODULE SECTION */
+  .module-section { margin-bottom: 64px; scroll-margin-top: 20px; }
+
+  /* CARDS GRID */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    transition: all 0.25s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--teal), transparent);
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .card:hover { border-color: var(--teal); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+  .card:hover::before { opacity: 1; }
+  .card-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--teal);
+    margin-bottom: 8px;
+    opacity: 0.7;
+  }
+  .card h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 7px;
+    line-height: 1.3;
+  }
+  .card p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+  .card-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+  .tag {
+    font-size: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    padding: 2px 7px;
+    border-radius: 3px;
+    background: var(--bg3);
+    color: var(--muted);
+    border: 1px solid var(--slate);
+  }
+  .card.amber .card::before { background: linear-gradient(90deg, var(--amber), transparent); }
+  .card.amber:hover { border-color: var(--amber); }
+  .card.amber .card-number { color: var(--amber); }
+  .card.purple:hover { border-color: var(--purple); }
+  .card.purple .card-number { color: var(--purple); }
+
+  /* ROADMAP SPINE */
+  .roadmap-connector {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: -8px 0 20px 0;
+    padding-left: 4px;
+  }
+  .roadmap-connector .line {
+    width: 2px;
+    height: 32px;
+    background: linear-gradient(to bottom, var(--teal), var(--amber));
+    margin-left: 16px;
+    border-radius: 2px;
+  }
+  .roadmap-connector .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  /* MODAL */
+  #modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(4px);
+  }
+  #modal-overlay.open { display: flex; }
+  #modal {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 36px;
+    max-width: 680px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    position: relative;
+  }
+  #modal-close {
+    position: absolute;
+    top: 16px; right: 16px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  #modal-close:hover { color: var(--white); border-color: var(--teal); }
+  #modal h2 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 20px;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  #modal .modal-meta {
+    font-size: 11px;
+    color: var(--teal);
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 20px;
+  }
+  #modal hr { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+  #modal h3 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--amber);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin: 16px 0 8px;
+  }
+  #modal p { font-size: 13px; color: #9bb0c8; line-height: 1.75; margin-bottom: 10px; }
+  #modal ul { padding-left: 18px; margin-bottom: 10px; }
+  #modal li { font-size: 13px; color: #9bb0c8; line-height: 1.7; margin-bottom: 4px; }
+  #modal li::marker { color: var(--teal); }
+  .code-block {
+    background: var(--bg);
+    border: 1px solid var(--slate);
+    border-radius: 7px;
+    padding: 14px 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--teal);
+    margin: 10px 0;
+    overflow-x: auto;
+    line-height: 1.7;
+  }
+  .code-block .comment { color: var(--muted); }
+  .code-block .kw { color: var(--purple); }
+  .code-block .str { color: var(--amber); }
+
+  /* PROGRESS BAR */
+  .progress-wrap { margin-top: 10px; }
+  .progress-label { font-size: 11px; color: var(--muted); margin-bottom: 4px; display: flex; justify-content: space-between; }
+  .progress-bar { height: 3px; background: var(--slate); border-radius: 2px; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--teal), var(--purple)); border-radius: 2px; transition: width 0.6s; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--slate); border-radius: 3px; }
+
+  /* RESPONSIVE */
+  @media (max-width: 800px) {
+    #sidebar { width: 100%; min-height: auto; position: relative; }
+    #main { margin-left: 0; }
+    #hero, #content { padding: 28px 20px; }
+    .cards-grid { grid-template-columns: 1fr; }
+    #hero h2 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sidebar-logo">
+    <div class="tag">// QA Mentoring</div>
+    <h1>Test<span>Craft</span><br>Roadmap</h1>
+  </div>
+  <div class="sidebar-nav">
+    <div class="nav-section-label">Getting Started</div>
+    <a href="#m0" class="nav-item active" onclick="setActive(this)">
+      <span class="dot"></span> Overview &amp; Mindset <span class="badge">intro</span>
+    </a>
+
+    <div class="nav-section-label">Foundations</div>
+    <a href="#m1" class="nav-item" onclick="setActive(this)">
+      <span class="dot"></span> QA Fundamentals <span class="badge">M1</span>
+    </a>
+    <a href="#m2" class="nav-item" onclick="setActive(this)">
+      <span class="dot"></span> Testing Types <span class="badge">M2</span>
+    </a>
+    <a href="#m3" class="nav-item" onclick="setActive(this)">
+      <span class="dot"></span> Test Design Techniques <span class="badge">M3</span>
+    </a>
+    <a href="#m4" class="nav-item" onclick="setActive(this)">
+      <span class="dot"></span> Bug Life Cycle <span class="badge">M4</span>
+    </a>
+
+    <div class="nav-section-label">Manual Testing</div>
+    <a href="#m5" class="nav-item" onclick="setActive(this)">
+      <span class="dot"></span> Test Cases &amp; Plans <span class="badge">M5</span>
+    </a>
+    <a href="#m6" class="nav-item" onclick="setActive(this)">
+      <span class="dot"></span> Exploratory Testing <span class="badge">M6</span>
+    </a>
+    <a href="#m7" class="nav-item" onclick="setActive(this)">
+      <span class="dot"></span> API Testing (Manual) <span class="badge">M7</span>
+    </a>
+
+    <div class="nav-section-label">Automation Testing</div>
+    <a href="#m8" class="nav-item" onclick="setActive(this)">
+      <span class="dot"></span> Automation Foundations <span class="badge">M8</span>
+    </a>
+    <a href="#m9" class="nav-item" onclick="setActive(this)">
+      <span class="dot"></span> Selenium WebDriver <span class="badge">M9</span>
+    </a>
+    <a href="#m10" class="nav-item" onclick="setActive(this)">
+      <span class="dot"></span> Playwright <span class="badge">M10</span>
+    </a>
+    <a href="#m11" class="nav-item" onclick="setActive(this)">
+      <span class="dot"></span> API Automation <span class="badge">M11</span>
+    </a>
+
+    <div class="nav-section-label">Advanced</div>
+    <a href="#m12" class="nav-item" onclick="setActive(this)">
+      <span class="dot"></span> CI/CD &amp; DevOps <span class="badge">M12</span>
+    </a>
+    <a href="#m13" class="nav-item" onclick="setActive(this)">
+      <span class="dot"></span> Performance Testing <span class="badge">M13</span>
+    </a>
+    <a href="#m14" class="nav-item" onclick="setActive(this)">
+      <span class="dot"></span> Advanced Patterns <span class="badge">M14</span>
+    </a>
+  </div>
+  <div class="sidebar-footer">
+    Crafted for <strong>QA mentoring</strong><br>Manual · Automation · DevOps
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main id="main">
+  <section id="hero">
+    <div class="hero-eyebrow">// Your complete QA learning path</div>
+    <h2>From <em>Zero</em> to<br>Quality Engineer</h2>
+    <p>A structured roadmap covering manual testing fundamentals all the way to automation frameworks, CI/CD pipelines, and advanced QA patterns. Each module builds on the last.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="num">14</span><span class="label">Modules</span></div>
+      <div class="hero-stat"><span class="num">3</span><span class="label">Skill Levels</span></div>
+      <div class="hero-stat"><span class="num">70+</span><span class="label">Topics</span></div>
+      <div class="hero-stat"><span class="num">∞</span><span class="label">Practice</span></div>
+    </div>
+  </section>
+
+  <div id="content">
+
+    <!-- MODULE 0: OVERVIEW -->
+    <section class="module-section" id="m0">
+      <div class="section-header">
+        <div class="icon">🧭</div>
+        <h2>Overview &amp; QA Mindset</h2>
+        <span class="level-badge level-beginner">Intro</span>
+      </div>
+      <div class="cards-grid">
+        <div class="card" onclick="openModal('mindset')">
+          <div class="card-number">#00.1</div>
+          <h3>What is Quality Assurance?</h3>
+          <p>Understanding the role of QA in the software development lifecycle, and how QA differs from testing.</p>
+          <div class="card-tags"><span class="tag">theory</span><span class="tag">SDLC</span></div>
+        </div>
+        <div class="card" onclick="openModal('qa-vs-dev')">
+          <div class="card-number">#00.2</div>
+          <h3>QA vs QC vs Testing</h3>
+          <p>Breaking down the three pillars of quality — assurance, control, and testing — and when each applies.</p>
+          <div class="card-tags"><span class="tag">concepts</span></div>
+        </div>
+        <div class="card" onclick="openModal('sdlc')">
+          <div class="card-number">#00.3</div>
+          <h3>SDLC &amp; STLC Models</h3>
+          <p>Waterfall, Agile, Scrum, and Kanban — where QA fits in each and how the Software Test Life Cycle maps to development.</p>
+          <div class="card-tags"><span class="tag">SDLC</span><span class="tag">STLC</span><span class="tag">Agile</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="roadmap-connector"><div class="line"></div><div class="label">— Foundations begin —</div></div>
+
+    <!-- MODULE 1 -->
+    <section class="module-section" id="m1">
+      <div class="section-header">
+        <div class="icon">📐</div>
+        <h2>M1 — QA Fundamentals</h2>
+        <span class="level-badge level-beginner">Beginner</span>
+      </div>
+      <div class="cards-grid">
+        <div class="card" onclick="openModal('7principles')">
+          <div class="card-number">#01.1</div>
+          <h3>7 Principles of Software Testing</h3>
+          <p>The foundational rules every tester must know — from "testing shows presence of defects" to the pesticide paradox.</p>
+          <div class="card-tags"><span class="tag">theory</span><span class="tag">ISTQB</span></div>
+        </div>
+        <div class="card" onclick="openModal('verification')">
+          <div class="card-number">#01.2</div>
+          <h3>Verification vs Validation</h3>
+          <p>Are we building the product right? Are we building the right product? Two essential questions in QA.</p>
+          <div class="card-tags"><span class="tag">concepts</span></div>
+        </div>
+        <div class="card" onclick="openModal('testlevels')">
+          <div class="card-number">#01.3</div>
+          <h3>Test Levels</h3>
+          <p>Unit, Integration, System, and Acceptance testing — the classic test pyramid explained with real examples.</p>
+          <div class="card-tags"><span class="tag">pyramid</span><span class="tag">levels</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 2 -->
+    <section class="module-section" id="m2">
+      <div class="section-header">
+        <div class="icon">🔬</div>
+        <h2>M2 — Testing Types</h2>
+        <span class="level-badge level-beginner">Beginner</span>
+      </div>
+      <div class="cards-grid">
+        <div class="card" onclick="openModal('functional')">
+          <div class="card-number">#02.1</div>
+          <h3>Functional Testing</h3>
+          <p>Smoke, Sanity, Regression, and UAT testing — what they mean and when to run each in a release cycle.</p>
+          <div class="card-tags"><span class="tag">smoke</span><span class="tag">regression</span><span class="tag">UAT</span></div>
+        </div>
+        <div class="card" onclick="openModal('nonfunctional')">
+          <div class="card-number">#02.2</div>
+          <h3>Non-Functional Testing</h3>
+          <p>Performance, security, usability, and compatibility testing — testing what the software does beyond features.</p>
+          <div class="card-tags"><span class="tag">perf</span><span class="tag">security</span></div>
+        </div>
+        <div class="card" onclick="openModal('whitebox')">
+          <div class="card-number">#02.3</div>
+          <h3>Black Box vs White Box</h3>
+          <p>Testing without code knowledge versus testing with access to internal logic — trade-offs of each approach.</p>
+          <div class="card-tags"><span class="tag">black-box</span><span class="tag">white-box</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 3 -->
+    <section class="module-section" id="m3">
+      <div class="section-header">
+        <div class="icon">🧩</div>
+        <h2>M3 — Test Design Techniques</h2>
+        <span class="level-badge level-beginner">Beginner</span>
+      </div>
+      <div class="cards-grid">
+        <div class="card" onclick="openModal('bva')">
+          <div class="card-number">#03.1</div>
+          <h3>Boundary Value Analysis</h3>
+          <p>How to find bugs at the edges of input ranges. The most effective technique for numeric and date fields.</p>
+          <div class="card-tags"><span class="tag">BVA</span><span class="tag">technique</span></div>
+        </div>
+        <div class="card" onclick="openModal('ecp')">
+          <div class="card-number">#03.2</div>
+          <h3>Equivalence Class Partitioning</h3>
+          <p>Divide inputs into classes that should behave the same way, reducing the number of test cases without losing coverage.</p>
+          <div class="card-tags"><span class="tag">ECP</span><span class="tag">technique</span></div>
+        </div>
+        <div class="card" onclick="openModal('decision')">
+          <div class="card-number">#03.3</div>
+          <h3>Decision Tables &amp; State Transition</h3>
+          <p>Model complex business logic with decision tables, and map application states for thorough coverage.</p>
+          <div class="card-tags"><span class="tag">decision</span><span class="tag">state</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 4 -->
+    <section class="module-section" id="m4">
+      <div class="section-header">
+        <div class="icon">🐛</div>
+        <h2>M4 — Bug Life Cycle &amp; Reporting</h2>
+        <span class="level-badge level-beginner">Beginner</span>
+      </div>
+      <div class="cards-grid">
+        <div class="card" onclick="openModal('buglifecycle')">
+          <div class="card-number">#04.1</div>
+          <h3>Bug Life Cycle</h3>
+          <p>From New → Assigned → Fixed → Verified → Closed — every state a defect moves through and who owns each step.</p>
+          <div class="card-tags"><span class="tag">defects</span><span class="tag">workflow</span></div>
+        </div>
+        <div class="card" onclick="openModal('bugreport')">
+          <div class="card-number">#04.2</div>
+          <h3>Writing Effective Bug Reports</h3>
+          <p>Title, severity, priority, steps to reproduce, expected vs actual — the anatomy of a bug report that developers love.</p>
+          <div class="card-tags"><span class="tag">reporting</span><span class="tag">Jira</span></div>
+        </div>
+        <div class="card" onclick="openModal('severity')">
+          <div class="card-number">#04.3</div>
+          <h3>Severity vs Priority</h3>
+          <p>Critical bugs aren't always high priority. Learn to classify defects correctly and communicate impact to stakeholders.</p>
+          <div class="card-tags"><span class="tag">severity</span><span class="tag">priority</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="roadmap-connector"><div class="line"></div><div class="label">— Manual Testing deep dive —</div></div>
+
+    <!-- MODULE 5 -->
+    <section class="module-section" id="m5">
+      <div class="section-header">
+        <div class="icon">📋</div>
+        <h2>M5 — Test Cases &amp; Test Plans</h2>
+        <span class="level-badge level-intermediate">Intermediate</span>
+      </div>
+      <div class="cards-grid">
+        <div class="card amber" onclick="openModal('testcase')">
+          <div class="card-number" style="color:var(--amber)">#05.1</div>
+          <h3>Writing Test Cases</h3>
+          <p>Test ID, preconditions, steps, expected results, and pass/fail criteria — build test cases that any tester can execute.</p>
+          <div class="card-tags"><span class="tag">test-cases</span><span class="tag">documentation</span></div>
+        </div>
+        <div class="card amber" onclick="openModal('testplan')">
+          <div class="card-number" style="color:var(--amber)">#05.2</div>
+          <h3>Test Plans &amp; Test Strategy</h3>
+          <p>What to test, how to test it, and how much is enough? Build a test plan document aligned to project risk.</p>
+          <div class="card-tags"><span class="tag">planning</span><span class="tag">strategy</span></div>
+        </div>
+        <div class="card amber" onclick="openModal('traceability')">
+          <div class="card-number" style="color:var(--amber)">#05.3</div>
+          <h3>RTM — Traceability Matrix</h3>
+          <p>Map requirements to test cases so no feature falls through the cracks. Essential for compliance and audits.</p>
+          <div class="card-tags"><span class="tag">RTM</span><span class="tag">coverage</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 6 -->
+    <section class="module-section" id="m6">
+      <div class="section-header">
+        <div class="icon">🔎</div>
+        <h2>M6 — Exploratory Testing</h2>
+        <span class="level-badge level-intermediate">Intermediate</span>
+      </div>
+      <div class="cards-grid">
+        <div class="card amber" onclick="openModal('exploratory')">
+          <div class="card-number" style="color:var(--amber)">#06.1</div>
+          <h3>Exploratory Testing Principles</h3>
+          <p>Simultaneous learning, test design, and execution. When scripted tests aren't enough to find real-world bugs.</p>
+          <div class="card-tags"><span class="tag">exploratory</span><span class="tag">heuristics</span></div>
+        </div>
+        <div class="card amber" onclick="openModal('sessionbased')">
+          <div class="card-number" style="color:var(--amber)">#06.2</div>
+          <h3>Session-Based Testing</h3>
+          <p>Time-boxed exploration with a charter, notes, and a debrief — bringing structure to free-form testing.</p>
+          <div class="card-tags"><span class="tag">SBTM</span><span class="tag">charter</span></div>
+        </div>
+        <div class="card amber" onclick="openModal('heuristics')">
+          <div class="card-number" style="color:var(--amber)">#06.3</div>
+          <h3>SFDPOT &amp; Testing Heuristics</h3>
+          <p>Structure, Function, Data, Platform, Operations, Time — a mental model for what to explore next.</p>
+          <div class="card-tags"><span class="tag">SFDPOT</span><span class="tag">heuristics</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 7 -->
+    <section class="module-section" id="m7">
+      <div class="section-header">
+        <div class="icon">🌐</div>
+        <h2>M7 — API Testing (Manual)</h2>
+        <span class="level-badge level-intermediate">Intermediate</span>
+      </div>
+      <div class="cards-grid">
+        <div class="card amber" onclick="openModal('restapi')">
+          <div class="card-number" style="color:var(--amber)">#07.1</div>
+          <h3>REST API Fundamentals</h3>
+          <p>HTTP methods, status codes, headers, and request/response anatomy. What every tester needs before touching Postman.</p>
+          <div class="card-tags"><span class="tag">REST</span><span class="tag">HTTP</span><span class="tag">JSON</span></div>
+        </div>
+        <div class="card amber" onclick="openModal('postman')">
+          <div class="card-number" style="color:var(--amber)">#07.2</div>
+          <h3>Postman for API Testing</h3>
+          <p>Collections, environments, pre-request scripts, and writing test assertions in Postman. From zero to running a full API test suite.</p>
+          <div class="card-tags"><span class="tag">Postman</span><span class="tag">assertions</span></div>
+        </div>
+        <div class="card amber" onclick="openModal('apistrategies')">
+          <div class="card-number" style="color:var(--amber)">#07.3</div>
+          <h3>API Test Strategies</h3>
+          <p>Contract testing, negative testing, authentication, and chaining API calls for end-to-end API scenarios.</p>
+          <div class="card-tags"><span class="tag">strategy</span><span class="tag">auth</span><span class="tag">contracts</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="roadmap-connector"><div class="line"></div><div class="label">— Automation begins —</div></div>
+
+    <!-- MODULE 8 -->
+    <section class="module-section" id="m8">
+      <div class="section-header">
+        <div class="icon">⚙️</div>
+        <h2>M8 — Automation Foundations</h2>
+        <span class="level-badge level-intermediate">Intermediate</span>
+      </div>
+      <div class="cards-grid">
+        <div class="card" onclick="openModal('whyautomate')">
+          <div class="card-number">#08.1</div>
+          <h3>When (and When Not) to Automate</h3>
+          <p>ROI of automation, what to automate first, and the common mistake of automating everything.</p>
+          <div class="card-tags"><span class="tag">strategy</span><span class="tag">ROI</span></div>
+        </div>
+        <div class="card" onclick="openModal('programmingbasics')">
+          <div class="card-number">#08.2</div>
+          <h3>Programming Basics for Testers</h3>
+          <p>Variables, loops, conditionals, functions, and OOP basics in Python/Java — just enough to write clean automation code.</p>
+          <div class="card-tags"><span class="tag">Python</span><span class="tag">Java</span><span class="tag">OOP</span></div>
+        </div>
+        <div class="card" onclick="openModal('frameworks')">
+          <div class="card-number">#08.3</div>
+          <h3>Automation Framework Architecture</h3>
+          <p>Page Object Model, data-driven, keyword-driven, and hybrid frameworks — how to structure automation for maintainability.</p>
+          <div class="card-tags"><span class="tag">POM</span><span class="tag">frameworks</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 9 -->
+    <section class="module-section" id="m9">
+      <div class="section-header">
+        <div class="icon">🤖</div>
+        <h2>M9 — Selenium WebDriver</h2>
+        <span class="level-badge level-intermediate">Intermediate</span>
+      </div>
+      <div class="cards-grid">
+        <div class="card" onclick="openModal('selenium-setup')">
+          <div class="card-number">#09.1</div>
+          <h3>Selenium Setup &amp; Locators</h3>
+          <p>WebDriver setup, browser drivers, and finding elements with XPath, CSS Selectors, ID, Name, and LinkText.</p>
+          <div class="card-tags"><span class="tag">Selenium</span><span class="tag">locators</span><span class="tag">XPath</span></div>
+        </div>
+        <div class="card" onclick="openModal('selenium-waits')">
+          <div class="card-number">#09.2</div>
+          <h3>Waits &amp; Synchronisation</h3>
+          <p>Implicit, explicit, and fluent waits. Handling dynamic elements and avoiding flaky tests caused by timing issues.</p>
+          <div class="card-tags"><span class="tag">waits</span><span class="tag">flakiness</span></div>
+        </div>
+        <div class="card" onclick="openModal('pom')">
+          <div class="card-number">#09.3</div>
+          <h3>Page Object Model in Practice</h3>
+          <p>Build a reusable, maintainable Selenium test suite using POM — a real login/checkout example from scratch.</p>
+          <div class="card-tags"><span class="tag">POM</span><span class="tag">TestNG</span><span class="tag">pytest</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 10 -->
+    <section class="module-section" id="m10">
+      <div class="section-header">
+        <div class="icon">🎭</div>
+        <h2>M10 — Playwright</h2>
+        <span class="level-badge level-intermediate">Intermediate</span>
+      </div>
+      <div class="cards-grid">
+        <div class="card" onclick="openModal('playwright-intro')">
+          <div class="card-number">#10.1</div>
+          <h3>Playwright vs Selenium</h3>
+          <p>Why Playwright is gaining ground, auto-waiting, built-in retries, and what makes it modern. When to choose which.</p>
+          <div class="card-tags"><span class="tag">Playwright</span><span class="tag">comparison</span></div>
+        </div>
+        <div class="card" onclick="openModal('playwright-writing')">
+          <div class="card-number">#10.2</div>
+          <h3>Writing Playwright Tests</h3>
+          <p>Page fixtures, locators, assertions, screenshots, and video recording — the full Playwright test authoring workflow.</p>
+          <div class="card-tags"><span class="tag">TypeScript</span><span class="tag">fixtures</span></div>
+        </div>
+        <div class="card" onclick="openModal('playwright-codegen')">
+          <div class="card-number">#10.3</div>
+          <h3>Codegen, Tracing &amp; Debugging</h3>
+          <p>Use Playwright's codegen to record tests, inspect traces visually, and debug failures with the trace viewer.</p>
+          <div class="card-tags"><span class="tag">codegen</span><span class="tag">tracing</span><span class="tag">debug</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 11 -->
+    <section class="module-section" id="m11">
+      <div class="section-header">
+        <div class="icon">📡</div>
+        <h2>M11 — API Automation</h2>
+        <span class="level-badge level-intermediate">Intermediate</span>
+      </div>
+      <div class="cards-grid">
+        <div class="card" onclick="openModal('restassured')">
+          <div class="card-number">#11.1</div>
+          <h3>RestAssured (Java)</h3>
+          <p>Write expressive API tests in Java with RestAssured. Given-When-Then syntax, JSON path assertions, and auth handling.</p>
+          <div class="card-tags"><span class="tag">RestAssured</span><span class="tag">Java</span><span class="tag">BDD</span></div>
+        </div>
+        <div class="card" onclick="openModal('requests')">
+          <div class="card-number">#11.2</div>
+          <h3>Requests + Pytest (Python)</h3>
+          <p>Python's requests library with pytest for clean, readable API tests. Fixtures, parametrize, and HTML reports.</p>
+          <div class="card-tags"><span class="tag">Python</span><span class="tag">pytest</span><span class="tag">requests</span></div>
+        </div>
+        <div class="card" onclick="openModal('newman')">
+          <div class="card-number">#11.3</div>
+          <h3>Newman &amp; Postman CI Integration</h3>
+          <p>Run Postman collections from the command line with Newman, integrate with CI, and generate reports automatically.</p>
+          <div class="card-tags"><span class="tag">Newman</span><span class="tag">CI</span><span class="tag">reports</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="roadmap-connector"><div class="line"></div><div class="label">— Advanced territory —</div></div>
+
+    <!-- MODULE 12 -->
+    <section class="module-section" id="m12">
+      <div class="section-header">
+        <div class="icon">🔁</div>
+        <h2>M12 — CI/CD &amp; DevOps for QA</h2>
+        <span class="level-badge level-advanced">Advanced</span>
+      </div>
+      <div class="cards-grid">
+        <div class="card purple" onclick="openModal('cicd')">
+          <div class="card-number" style="color:var(--purple)">#12.1</div>
+          <h3>CI/CD Pipeline Fundamentals</h3>
+          <p>How pipelines work, where tests fit in (pre-merge, post-merge, nightly), and gates that block bad code from shipping.</p>
+          <div class="card-tags"><span class="tag">CI/CD</span><span class="tag">pipelines</span></div>
+        </div>
+        <div class="card purple" onclick="openModal('githubactions')">
+          <div class="card-number" style="color:var(--purple)">#12.2</div>
+          <h3>GitHub Actions for Test Automation</h3>
+          <p>Write YAML workflows that install dependencies, run tests on every PR, and publish HTML test reports as artifacts.</p>
+          <div class="card-tags"><span class="tag">GitHub Actions</span><span class="tag">YAML</span></div>
+        </div>
+        <div class="card purple" onclick="openModal('docker')">
+          <div class="card-number" style="color:var(--purple)">#12.3</div>
+          <h3>Docker for Test Environments</h3>
+          <p>Containerise your test suite, run browsers in Docker, and eliminate "works on my machine" test failures.</p>
+          <div class="card-tags"><span class="tag">Docker</span><span class="tag">containers</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 13 -->
+    <section class="module-section" id="m13">
+      <div class="section-header">
+        <div class="icon">⚡</div>
+        <h2>M13 — Performance Testing</h2>
+        <span class="level-badge level-advanced">Advanced</span>
+      </div>
+      <div class="cards-grid">
+        <div class="card purple" onclick="openModal('perf-types')">
+          <div class="card-number" style="color:var(--purple)">#13.1</div>
+          <h3>Performance Testing Types</h3>
+          <p>Load, stress, soak, spike, and scalability testing — what each reveals and when to use them in your release cycle.</p>
+          <div class="card-tags"><span class="tag">load</span><span class="tag">stress</span><span class="tag">spike</span></div>
+        </div>
+        <div class="card purple" onclick="openModal('jmeter')">
+          <div class="card-number" style="color:var(--purple)">#13.2</div>
+          <h3>JMeter in Practice</h3>
+          <p>Thread groups, samplers, listeners, and assertions in JMeter. Build a realistic load test for a web application.</p>
+          <div class="card-tags"><span class="tag">JMeter</span><span class="tag">load testing</span></div>
+        </div>
+        <div class="card purple" onclick="openModal('k6')">
+          <div class="card-number" style="color:var(--purple)">#13.3</div>
+          <h3>k6 — Modern Performance Testing</h3>
+          <p>Write performance tests as JavaScript code, integrate with CI, and visualise results with Grafana dashboards.</p>
+          <div class="card-tags"><span class="tag">k6</span><span class="tag">JS</span><span class="tag">Grafana</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 14 -->
+    <section class="module-section" id="m14">
+      <div class="section-header">
+        <div class="icon">🏗️</div>
+        <h2>M14 — Advanced QA Patterns</h2>
+        <span class="level-badge level-advanced">Advanced</span>
+      </div>
+      <div class="cards-grid">
+        <div class="card purple" onclick="openModal('shift-left')">
+          <div class="card-number" style="color:var(--purple)">#14.1</div>
+          <h3>Shift-Left Testing</h3>
+          <p>Moving testing earlier into design and development. Three-amigos sessions, BDD, and static code analysis in QA.</p>
+          <div class="card-tags"><span class="tag">shift-left</span><span class="tag">BDD</span><span class="tag">3-amigos</span></div>
+        </div>
+        <div class="card purple" onclick="openModal('test-reporting')">
+          <div class="card-number" style="color:var(--purple)">#14.2</div>
+          <h3>Metrics, KPIs &amp; Test Reporting</h3>
+          <p>Defect density, test coverage, escape rate, and mean time to detect — the numbers QA leads present to management.</p>
+          <div class="card-tags"><span class="tag">KPIs</span><span class="tag">metrics</span><span class="tag">dashboards</span></div>
+        </div>
+        <div class="card purple" onclick="openModal('ai-testing')">
+          <div class="card-number" style="color:var(--purple)">#14.3</div>
+          <h3>AI-Assisted Testing</h3>
+          <p>Self-healing locators, AI-generated test cases, and using LLMs as a QA assistant — the present and near future of QA.</p>
+          <div class="card-tags"><span class="tag">AI</span><span class="tag">self-healing</span><span class="tag">LLMs</span></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- MODAL -->
+<div id="modal-overlay" onclick="closeModal(event)">
+  <div id="modal">
+    <button id="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<script>
+function setActive(el) {
+  document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+}
+
+const modalData = {
+  mindset: {
+    title: 'What is Quality Assurance?',
+    meta: 'Module 00 · Intro',
+    content: `
+      <h3>Definition</h3>
+      <p>Quality Assurance (QA) is a systematic process designed to determine whether a product or service meets specified requirements. Unlike ad-hoc testing, QA is proactive — it's about building quality in, not inspecting it out.</p>
+      <h3>QA in the SDLC</h3>
+      <p>QA is not just a phase that happens before release. Modern QA is woven through the entire Software Development Life Cycle — from requirements review to production monitoring.</p>
+      <ul>
+        <li><strong>Requirements Phase:</strong> Review specs for ambiguity, gaps, testability</li>
+        <li><strong>Design Phase:</strong> Review system architecture for testability and risk</li>
+        <li><strong>Development Phase:</strong> Unit tests, code reviews, static analysis</li>
+        <li><strong>Testing Phase:</strong> Functional, integration, regression, performance</li>
+        <li><strong>Release &amp; Post-Release:</strong> UAT, monitoring, production bug tracking</li>
+      </ul>
+      <h3>The QA Mindset</h3>
+      <p>Great testers think about what can go wrong. They ask: "What did the developer assume will happen? What happens when those assumptions are violated?" Curiosity, skepticism, and empathy for the end user are the core traits.</p>
+    `
+  },
+  '7principles': {
+    title: '7 Principles of Software Testing',
+    meta: 'Module 01 · Foundations',
+    content: `
+      <h3>The Seven Principles (ISTQB)</h3>
+      <ul>
+        <li><strong>1. Testing shows presence of defects</strong> — Testing can prove bugs exist; it cannot prove there are none.</li>
+        <li><strong>2. Exhaustive testing is impossible</strong> — You can't test every combination. Prioritise by risk and importance.</li>
+        <li><strong>3. Early testing saves money</strong> — A bug found in requirements costs 10× less to fix than one found in production.</li>
+        <li><strong>4. Defect clustering</strong> — 80% of bugs typically come from 20% of modules. Focus effort there.</li>
+        <li><strong>5. Pesticide paradox</strong> — Running the same tests repeatedly stops finding new bugs. Refresh your test suite regularly.</li>
+        <li><strong>6. Testing is context-dependent</strong> — A banking app needs far more rigour than a prototype demo.</li>
+        <li><strong>7. Absence-of-errors fallacy</strong> — A bug-free product that doesn't meet user needs has still failed.</li>
+      </ul>
+      <h3>Key Takeaway</h3>
+      <p>These principles guide decisions about how much to test, where to focus, and how to report results honestly to stakeholders.</p>
+    `
+  },
+  bva: {
+    title: 'Boundary Value Analysis (BVA)',
+    meta: 'Module 03 · Test Design',
+    content: `
+      <h3>The Concept</h3>
+      <p>Most bugs hide at the edges of valid input ranges, not in the middle. BVA is a technique that systematically tests the boundaries.</p>
+      <h3>Example: Age field (18–65 valid)</h3>
+      <div class="code-block">
+<span class="comment">// Test these values for an age field (18-65):</span>
+Min boundary:    17  <span class="comment">// just below (invalid)</span>
+                 18  <span class="comment">// minimum valid</span>
+                 19  <span class="comment">// just above minimum</span>
+
+Max boundary:    64  <span class="comment">// just below maximum</span>
+                 65  <span class="comment">// maximum valid</span>
+                 66  <span class="comment">// just above (invalid)</span>
+
+Nominal:         40  <span class="comment">// middle value (should always pass)</span>
+      </div>
+      <h3>Why It Works</h3>
+      <p>Developers frequently use off-by-one errors: &gt; instead of &gt;=, &lt; instead of &lt;=. BVA is specifically designed to catch these. Always test min-1, min, min+1, max-1, max, max+1.</p>
+    `
+  },
+  bugreport: {
+    title: 'Writing Effective Bug Reports',
+    meta: 'Module 04 · Bug Life Cycle',
+    content: `
+      <h3>Anatomy of a Great Bug Report</h3>
+      <ul>
+        <li><strong>Title:</strong> Short, specific, searchable. "[Login] Incorrect password accepted when CAPS LOCK active on Chrome 124"</li>
+        <li><strong>Environment:</strong> Browser, OS, app version, test environment (staging, UAT)</li>
+        <li><strong>Severity &amp; Priority:</strong> Classify independently (see M4.3)</li>
+        <li><strong>Steps to Reproduce:</strong> Numbered, precise, anyone can follow them</li>
+        <li><strong>Expected Result:</strong> What should happen per requirements</li>
+        <li><strong>Actual Result:</strong> What actually happens</li>
+        <li><strong>Evidence:</strong> Screenshot, screen recording, network log</li>
+      </ul>
+      <h3>Example Title (Bad vs Good)</h3>
+      <div class="code-block">
+<span class="comment">❌ Bad:</span>   Login is broken
+<span class="str">✅ Good:</span>  [Login] User can submit form with empty password field — no validation error shown (Chrome 124, Staging v2.3.1)
+      </div>
+      <h3>The Golden Rule</h3>
+      <p>A developer should be able to reproduce your bug without asking you a single question. If they have to ask, rewrite it.</p>
+    `
+  },
+  postman: {
+    title: 'Postman for API Testing',
+    meta: 'Module 07 · API Testing',
+    content: `
+      <h3>Core Concepts</h3>
+      <ul>
+        <li><strong>Collections:</strong> Organised groups of API requests with shared settings</li>
+        <li><strong>Environments:</strong> Variables (base URLs, tokens) that change between dev/staging/prod</li>
+        <li><strong>Pre-request Scripts:</strong> Run JS before a request (generate tokens, set timestamps)</li>
+        <li><strong>Tests Tab:</strong> Assert on response status, body, headers, and time</li>
+      </ul>
+      <h3>Example Test Assertions</h3>
+      <div class="code-block">
+<span class="comment">// Postman test script (JavaScript)</span>
+pm.test(<span class="str">"Status is 200"</span>, () => {
+  pm.response.to.have.status(200);
+});
+
+pm.test(<span class="str">"Response has user ID"</span>, () => {
+  <span class="kw">const</span> json = pm.response.json();
+  pm.expect(json.id).to.be.a(<span class="str">"number"</span>);
+  pm.expect(json.email).to.include(<span class="str">"@"</span>);
+});
+
+pm.test(<span class="str">"Response time under 500ms"</span>, () => {
+  pm.expect(pm.response.responseTime).to.be.below(500);
+});
+      </div>
+      <h3>Pro Tips</h3>
+      <p>Use <code>pm.environment.set()</code> to pass tokens from a login request to subsequent calls. Chain requests using the Collection Runner for end-to-end API flows.</p>
+    `
+  },
+  'selenium-setup': {
+    title: 'Selenium Setup & Locators',
+    meta: 'Module 09 · Selenium WebDriver',
+    content: `
+      <h3>Setting Up Selenium (Python)</h3>
+      <div class="code-block">
+<span class="comment"># Install</span>
+pip install selenium webdriver-manager
+
+<span class="kw">from</span> selenium <span class="kw">import</span> webdriver
+<span class="kw">from</span> selenium.webdriver.common.by <span class="kw">import</span> By
+<span class="kw">from</span> webdriver_manager.chrome <span class="kw">import</span> ChromeDriverManager
+
+driver = webdriver.Chrome(ChromeDriverManager().install())
+driver.get(<span class="str">"https://example.com"</span>)
+      </div>
+      <h3>Locator Strategies (Priority Order)</h3>
+      <ul>
+        <li><strong>ID</strong> — Most reliable: <code>By.ID, "submit-btn"</code></li>
+        <li><strong>Name</strong> — Good for form fields: <code>By.NAME, "username"</code></li>
+        <li><strong>CSS Selector</strong> — Flexible and fast: <code>By.CSS_SELECTOR, ".form input[type='email']"</code></li>
+        <li><strong>XPath</strong> — Powerful but brittle: <code>By.XPATH, "//button[text()='Login']"</code></li>
+        <li><strong>Class Name / Tag / Link Text</strong> — Use sparingly</li>
+      </ul>
+      <h3>Locator Best Practices</h3>
+      <p>Prefer stable, unique attributes like <code>data-testid</code> over visual classes that change with UI redesigns. Ask developers to add <code>data-testid</code> attributes to key elements.</p>
+    `
+  },
+  'playwright-writing': {
+    title: 'Writing Playwright Tests',
+    meta: 'Module 10 · Playwright',
+    content: `
+      <h3>A Complete Playwright Test (TypeScript)</h3>
+      <div class="code-block">
+<span class="kw">import</span> { test, expect } <span class="kw">from</span> <span class="str">"@playwright/test"</span>;
+
+test(<span class="str">"user can log in successfully"</span>, <span class="kw">async</span> ({ page }) => {
+  <span class="comment">// Navigate</span>
+  <span class="kw">await</span> page.goto(<span class="str">"https://app.example.com/login"</span>);
+
+  <span class="comment">// Interact</span>
+  <span class="kw">await</span> page.getByLabel(<span class="str">"Email"</span>).fill(<span class="str">"user@test.com"</span>);
+  <span class="kw">await</span> page.getByLabel(<span class="str">"Password"</span>).fill(<span class="str">"secret123"</span>);
+  <span class="kw">await</span> page.getByRole(<span class="str">"button"</span>, { name: <span class="str">"Sign in"</span> }).click();
+
+  <span class="comment">// Assert</span>
+  <span class="kw">await</span> expect(page).toHaveURL(<span class="str">/dashboard/</span>);
+  <span class="kw">await</span> expect(page.getByText(<span class="str">"Welcome back"</span>)).toBeVisible();
+});
+      </div>
+      <h3>Key Playwright Advantages</h3>
+      <ul>
+        <li><strong>Auto-waiting:</strong> Playwright waits for elements to be actionable — no explicit waits needed in most cases</li>
+        <li><strong>Role-based locators:</strong> <code>getByRole</code>, <code>getByLabel</code>, <code>getByText</code> are semantically meaningful</li>
+        <li><strong>Built-in assertions:</strong> <code>expect(locator).toBeVisible()</code> retries until timeout</li>
+        <li><strong>Multi-browser:</strong> Chromium, Firefox, and WebKit from one test file</li>
+      </ul>
+    `
+  },
+  githubactions: {
+    title: 'GitHub Actions for Test Automation',
+    meta: 'Module 12 · CI/CD',
+    content: `
+      <h3>Example: Run Playwright on Every PR</h3>
+      <div class="code-block">
+<span class="comment"># .github/workflows/e2e.yml</span>
+<span class="kw">name:</span> E2E Tests
+
+<span class="kw">on:</span>
+  pull_request:
+    branches: [main, develop]
+
+<span class="kw">jobs:</span>
+  <span class="kw">test:</span>
+    <span class="kw">runs-on:</span> ubuntu-latest
+    <span class="kw">steps:</span>
+      - <span class="kw">uses:</span> actions/checkout@v4
+      - <span class="kw">uses:</span> actions/setup-node@v4
+        <span class="kw">with:</span>
+          <span class="kw">node-version:</span> <span class="str">"20"</span>
+      - <span class="kw">run:</span> npm ci
+      - <span class="kw">run:</span> npx playwright install --with-deps
+      - <span class="kw">run:</span> npx playwright test
+      - <span class="kw">uses:</span> actions/upload-artifact@v4
+        <span class="kw">if:</span> always()
+        <span class="kw">with:</span>
+          <span class="kw">name:</span> playwright-report
+          <span class="kw">path:</span> playwright-report/
+      </div>
+      <h3>Key Concepts</h3>
+      <ul>
+        <li><strong>Triggers:</strong> <code>on: pull_request</code>, <code>on: push</code>, <code>on: schedule</code></li>
+        <li><strong>Matrix Strategy:</strong> Run tests on multiple browsers/OS in parallel</li>
+        <li><strong>Artifacts:</strong> Always upload reports even on failure (<code>if: always()</code>)</li>
+        <li><strong>Secrets:</strong> Store credentials in GitHub Secrets, access as <code>${{ secrets.API_KEY }}</code></li>
+      </ul>
+    `
+  },
+  'shift-left': {
+    title: 'Shift-Left Testing',
+    meta: 'Module 14 · Advanced Patterns',
+    content: `
+      <h3>What is Shift-Left?</h3>
+      <p>Shift-left means moving testing activities earlier in the SDLC — into design, requirements, and even planning. The earlier a bug is found, the cheaper it is to fix.</p>
+      <h3>The Three Amigos</h3>
+      <p>A practice where a Business Analyst, Developer, and Tester discuss a feature together before any code is written. The goal: align on what "done" looks like and surface edge cases early.</p>
+      <h3>BDD (Behaviour-Driven Development)</h3>
+      <div class="code-block">
+<span class="comment"># Gherkin syntax (Cucumber / SpecFlow)</span>
+<span class="kw">Feature:</span> User Login
+
+  <span class="kw">Scenario:</span> Successful login with valid credentials
+    <span class="str">Given</span> the user is on the login page
+    <span class="str">When</span> they enter email <span class="str">"user@example.com"</span>
+    <span class="str">And</span> password <span class="str">"correct_password"</span>
+    <span class="str">And</span> click the Sign In button
+    <span class="str">Then</span> they should be redirected to the dashboard
+    <span class="str">And</span> see a <span class="str">"Welcome back"</span> message
+      </div>
+      <h3>Static Analysis in QA</h3>
+      <p>Tools like SonarQube, ESLint, and Checkstyle catch code quality issues before tests even run. QA can own the quality gate that blocks merges when static analysis fails.</p>
+    `
+  }
+};
+
+function openModal(key) {
+  const data = modalData[key];
+  if (!data) {
+    document.getElementById('modal-content').innerHTML = `
+      <h2>${key.replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase())}</h2>
+      <div class="modal-meta">${key} · Full content coming soon</div>
+      <hr>
+      <p>This module is part of your QA mentoring roadmap. Detailed content will be added here, including theory, examples, hands-on exercises, and interview questions.</p>
+      <h3>Typical Topics Covered</h3>
+      <ul>
+        <li>Core concepts and definitions</li>
+        <li>Real-world examples and walkthroughs</li>
+        <li>Common interview questions on this topic</li>
+        <li>Hands-on exercise or code sample</li>
+        <li>Further reading and resources</li>
+      </ul>
+    `;
+  } else {
+    document.getElementById('modal-content').innerHTML = `
+      <h2>${data.title}</h2>
+      <div class="modal-meta">${data.meta}</div>
+      <hr>
+      ${data.content}
+    `;
+  }
+  document.getElementById('modal-overlay').classList.add('open');
+}
+
+function closeModal(e) {
+  if (!e || e.target === document.getElementById('modal-overlay') || e.currentTarget.id === 'modal-close') {
+    document.getElementById('modal-overlay').classList.remove('open');
+  }
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal({target: document.getElementById('modal-overlay')});
+});
+</script>
+</body>
+</html>
